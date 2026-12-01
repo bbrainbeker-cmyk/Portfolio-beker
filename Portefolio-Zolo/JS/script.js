@@ -7,15 +7,19 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-/*Fonction de gestion du menu*/
-function myMenuFunction(){
-  var menuBtn = document.getElementById("myNavMenu");
-  if(menuBtn.className === "nav-menu"){
-    menuBtn.className += " responsive";
-  } else {
-    menuBtn.className = "nav-menu";
-  }
+/* Menu mobile */
+function myMenuFunction() {
+    const menu = document.getElementById("myNavMenu");
+    menu.classList.toggle("responsive");
 }
+
+/* Fermer le menu après sélection */
+document.querySelectorAll(".nav-link").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("myNavMenu")
+            .classList.remove("responsive");
+    });
+});
 
 /*Ajout d'une ombre à la barre de navigation lors du défilement*/
 window.onscroll = function() {headerShadow()};
@@ -81,22 +85,32 @@ reset: true
 srRight.reveal('.skills-box',{delay: 100})
 srRight.reveal('.form-control',{delay: 100})
 
-/*changement de lien actif*/
-const sections = document.querySelectorAll('section[id]')
+/* Gestion des liens actifs */
+const sections = document.querySelectorAll("section[id]");
+
 function scrollActive() {
-const scrollY = window.scrollY;
-sections.forEach(current =>{
-  const sectionHeight = current.offsetHeight,
-      sectionTop = current.offsetTop - 50,
-    sectionId = current.getAttribute('id')
-  if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) { 
-      document.querySelector('.nav-menu a[href*=' + sectionId + ']').classList.add('active-link')
-  }  else {
-    document.querySelector('.nav-menu a[href*=' + sectionId + ']').classList.remove('active-link')
-  }
-})
+    const scrollY = window.scrollY;
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionBottom = sectionTop + section.offsetHeight;
+
+        const link = document.querySelector(
+            '.nav-menu a[href="#' + section.id + '"]'
+        );
+
+        if (!link) return;
+
+        if (scrollY >= sectionTop && scrollY < sectionBottom) {
+            document.querySelectorAll(".nav-link")
+                .forEach(item => item.classList.remove("active-link"));
+
+            link.classList.add("active-link");
+        }
+    });
 }
-window.addEventListener('scroll', scrollActive)
+
+window.addEventListener("scroll", scrollActive);
 
 const contactForm = document.getElementById("contact-form");
 
@@ -164,3 +178,6 @@ contactForm.addEventListener("submit", async function (event) {
     }
 
 });
+
+
+
